@@ -1,46 +1,41 @@
-const pdf =
-    document.getElementById("pdf");
 
-const leftLogo =
-    document.getElementById("left_logo");
-
-const pdfName =
-    document.getElementById("pdf-name");
-
-const logoName =
-    document.getElementById("logo-name");
-
-const button =
-    document.getElementById("replace-btn");
-
-const form =
-    document.getElementById("upload-form");
-
-const pdfList =
-    document.getElementById("pdf-list");
-
-const status =
-    document.getElementById("status");
+// =====================================================
+// PARCELDROP PDF TOOL - JAVASCRIPT
+// =====================================================
 
 
-/* ================================
-   PDF SELECT
-================================ */
+// =====================================================
+// OPTION 1 - MULTIPLE PDF UPLOAD
+// =====================================================
+
+const pdf = document.getElementById("pdf");
+
+const leftLogo = document.getElementById("left_logo");
+
+const pdfName = document.getElementById("pdf-name");
+
+const logoName = document.getElementById("logo-name");
+
+const button = document.getElementById("replace-btn");
+
+const form = document.getElementById("upload-form");
+
+const pdfList = document.getElementById("pdf-list");
+
+const status = document.getElementById("status");
+
+
+// PDF SELECT
 
 pdf.addEventListener("change", () => {
 
     if (pdf.files.length > 0) {
 
-        const count =
-            pdf.files.length;
-
-
-        /* Main text */
+        const count = pdf.files.length;
 
         if (count === 1) {
 
-            pdfName.textContent =
-                pdf.files[0].name;
+            pdfName.textContent = pdf.files[0].name;
 
         } else {
 
@@ -49,58 +44,46 @@ pdf.addEventListener("change", () => {
 
         }
 
-
-        /* Enable button */
-
         button.disabled = false;
-
-
-        /* Clear old list */
 
         pdfList.innerHTML = "";
 
+        // File count
+        const countText = document.createElement("div");
 
-        /* Count */
-
-        const countText =
-            document.createElement("div");
-
-        countText.className =
-            "file-count";
+        countText.className = "file-count";
 
         countText.textContent =
             `${count} PDF${count > 1 ? "s" : ""} selected`;
 
         pdfList.appendChild(countText);
 
+        // File names
+        Array.from(pdf.files).forEach((file) => {
 
-        /* File names */
+            const item = document.createElement("div");
 
-        Array.from(pdf.files).forEach(
-            (file) => {
+            item.className = "file-item";
 
-                const item =
-                    document.createElement("div");
+            const icon = document.createElement("i");
 
-                item.className =
-                    "file-item";
+            icon.className = "fa-solid fa-file-pdf";
 
-                item.innerHTML = `
-                    <i class="fa-solid fa-file-pdf"></i>
-                    <span>${file.name}</span>
-                `;
+            const name = document.createElement("span");
 
-                pdfList.appendChild(item);
+            name.textContent = file.name;
 
-            }
-        );
+            item.appendChild(icon);
 
+            item.appendChild(name);
+
+            pdfList.appendChild(item);
+
+        });
 
         pdfList.classList.add("show");
 
-    }
-
-    else {
+    } else {
 
         resetPDF();
 
@@ -109,9 +92,9 @@ pdf.addEventListener("change", () => {
 });
 
 
-/* ================================
-   LEFT LOGO SELECT
-================================ */
+// =====================================================
+// OPTION 2 - LEFT LOGO UPLOAD
+// =====================================================
 
 leftLogo.addEventListener("change", () => {
 
@@ -120,9 +103,7 @@ leftLogo.addEventListener("change", () => {
         logoName.textContent =
             leftLogo.files[0].name;
 
-    }
-
-    else {
+    } else {
 
         logoName.textContent =
             "Existing logo will remain";
@@ -132,11 +113,19 @@ leftLogo.addEventListener("change", () => {
 });
 
 
-/* ================================
-   FORM SUBMIT
-================================ */
+// =====================================================
+// OPTION 1 - FORM SUBMIT
+// =====================================================
 
-form.addEventListener("submit", () => {
+form.addEventListener("submit", (event) => {
+
+    if (!pdf.files.length) {
+
+        event.preventDefault();
+
+        return;
+
+    }
 
     button.disabled = true;
 
@@ -145,44 +134,17 @@ form.addEventListener("submit", () => {
         <span>Processing PDF...</span>
     `;
 
-
     status.textContent =
         "Please wait while your PDF is being processed...";
 
     status.classList.add("show");
 
-
-    /*
-       Browser download complete hone ke
-       baad input clear karne ke liye
-       thoda delay.
-    */
-
-    setTimeout(() => {
-
-        resetPDF();
-
-        resetLogo();
-
-        button.disabled = true;
-
-        button.innerHTML = `
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>Replace & Download</span>
-        `;
-
-        status.textContent = "";
-
-        status.classList.remove("show");
-
-    }, 1500);
-
 });
 
 
-/* ================================
-   RESET PDF
-================================ */
+// =====================================================
+// RESET PDF
+// =====================================================
 
 function resetPDF() {
 
@@ -198,9 +160,9 @@ function resetPDF() {
 }
 
 
-/* ================================
-   RESET LOGO
-================================ */
+// =====================================================
+// RESET LEFT LOGO
+// =====================================================
 
 function resetLogo() {
 
@@ -210,3 +172,77 @@ function resetLogo() {
         "Existing logo will remain";
 
 }
+
+
+// =====================================================
+// OPTION 3 - COURIER PDF CONVERTER
+// =====================================================
+
+const courierPdf =
+    document.getElementById("courier_pdf");
+
+const courierName =
+    document.getElementById("courier-name");
+
+const courierBtn =
+    document.getElementById("courier-btn");
+
+const courierForm =
+    document.getElementById("courier-form");
+
+const courierStatus =
+    document.getElementById("courier-status");
+
+
+// COURIER PDF SELECT
+
+courierPdf.addEventListener("change", () => {
+
+    if (courierPdf.files.length > 0) {
+
+        const file = courierPdf.files[0];
+
+        courierName.textContent = file.name;
+
+        courierBtn.disabled = false;
+
+    } else {
+
+        courierName.textContent =
+            "Select courier label PDF";
+
+        courierBtn.disabled = true;
+
+    }
+
+});
+
+
+// =====================================================
+// COURIER FORM SUBMIT
+// =====================================================
+
+courierForm.addEventListener("submit", (event) => {
+
+    if (!courierPdf.files.length) {
+
+        event.preventDefault();
+
+        return;
+
+    }
+
+    courierBtn.disabled = true;
+
+    courierBtn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Processing Courier PDF...</span>
+    `;
+
+    courierStatus.textContent =
+        "Please wait while courier name is being replaced...";
+
+    courierStatus.classList.add("show");
+
+});
+

@@ -1,491 +1,654 @@
+
+/* =====================================================
+   PARCELDROP PDF TOOL
+   PREMIUM RESPONSIVE DESIGN
+===================================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-
-html,
-body {
+html {
     width: 100%;
     min-height: 100%;
 }
 
-
 body {
+    width: 100%;
+    min-height: 100vh;
 
-    font-family:
-        Inter,
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: Inter, Arial, Helvetica, sans-serif;
 
     background:
         radial-gradient(
-            circle at top,
-            #263b5c 0%,
-            #17263d 45%,
-            #101b2d 100%
+            circle at 50% 0%,
+            #2c4669 0%,
+            #192d48 48%,
+            #101c2e 100%
         );
 
     color: #111827;
-
     overflow-x: hidden;
 }
 
 
-/* Main Page */
+/* =====================================================
+   MAIN PAGE
+===================================================== */
 
 .page {
-
     width: 100%;
-
-    min-height: 90vh;
+    min-height: 100vh;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    padding: 25px 15px;
+    padding: 22px;
 }
 
 
-/* Card */
+/* =====================================================
+   MAIN CARD
+===================================================== */
 
 .card {
-
     width: 100%;
+    max-width: 680px;
 
-    max-width: 500px;
+    background: #ffffff;
 
-    background: rgba(255, 255, 255, 0.97);
+    border-radius: 25px;
 
-    border-radius: 24px;
+    padding: 28px 34px;
 
-    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.7);
 
     box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.30);
-
-    border:
-        1px solid rgba(255, 255, 255, 0.5);
-
+        0 25px 70px rgba(0,0,0,0.28),
+        0 5px 15px rgba(0,0,0,0.05);
 }
 
 
-/* Header */
+/* =====================================================
+   HEADER
+===================================================== */
 
 .header {
-
     text-align: center;
-
-    margin-bottom: 24px;
+    margin-bottom: 23px;
 }
 
-
 .header-icon {
+    width: 55px;
+    height: 55px;
 
-    width: 52px;
+    margin: 0 auto 11px;
 
-    height: 52px;
-
-    margin: 0 auto 12px;
-
-    border-radius: 15px;
+    border-radius: 16px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     background:
-        linear-gradient(
-            135deg,
-            #0b76ff,
-            #0055c7
-        );
+        linear-gradient(135deg, #1680ff, #0055ce);
 
     color: white;
-
-    font-size: 25px;
+    font-size: 24px;
 
     box-shadow:
-        0 8px 20px rgba(0, 90, 210, 0.25);
+        0 9px 22px rgba(0,100,230,0.23);
 }
-
 
 .header h1 {
-
-    font-size: 27px;
-
+    font-size: 29px;
     font-weight: 750;
 
-    letter-spacing: -0.5px;
-
-    margin-bottom: 7px;
+    letter-spacing: -0.7px;
 
     color: #111827;
+    margin-bottom: 6px;
 }
-
 
 .header p {
-
     font-size: 14px;
-
-    color: #6b7280;
-
     line-height: 1.5;
+    color: #778294;
 }
 
 
-/* Upload Box */
+/* =====================================================
+   FORMS
+===================================================== */
+
+#upload-form,
+#courier-form {
+    width: 100%;
+}
+
+
+/* =====================================================
+   UPLOAD BOXES
+===================================================== */
 
 .upload-box {
+    width: 100%;
+    min-height: 112px;
 
     display: flex;
-
     flex-direction: column;
 
     align-items: center;
-
     justify-content: center;
 
-    width: 100%;
+    padding: 13px;
 
-    min-height: 145px;
-
-    padding: 20px;
-
-    border:
-        2px dashed #d6dce5;
-
+    border: 1.8px dashed #d3dce9;
     border-radius: 17px;
 
-    background: #fafbfc;
+    background: #f9fbfe;
 
     cursor: pointer;
 
-    transition:
-        border-color 0.2s ease,
-        background 0.2s ease,
-        transform 0.2s ease;
+    margin-bottom: 13px;
 
-    margin-bottom: 14px;
+    transition: all 0.25s ease;
 }
-
 
 .upload-box:hover {
-
-    border-color: #0b76ff;
-
-    background: #f5f9ff;
+    border-color: #1677f9;
+    background: #f1f7ff;
 
     transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(20,100,220,0.07);
 }
 
 
+/* =====================================================
+   UPLOAD ICONS
+===================================================== */
+
 .upload-icon {
-
-    width: 43px;
-
-    height: 43px;
+    width: 39px;
+    height: 39px;
 
     border-radius: 12px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
-    background: #eef5ff;
+    font-size: 19px;
 
-    color: #0b76ff;
+    margin-bottom: 7px;
 
-    font-size: 21px;
-
-    margin-bottom: 10px;
+    background: #eaf3ff;
+    color: #0874ef;
 }
 
-
 .image-icon {
-
-    background: #eefaf5;
-
+    background: #e9f8f0;
     color: #159957;
 }
 
-
-.upload-box h3 {
-
-    font-size: 16px;
-
-    font-weight: 700;
-
-    margin-bottom: 5px;
-
-    color: #111827;
+.courier-icon {
+    background: #eaf3ff;
+    color: #0874ef;
 }
 
 
-.upload-box span {
+/* =====================================================
+   UPLOAD TEXT
+===================================================== */
 
+.upload-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #172033;
+
+    margin-bottom: 4px;
+
+    text-align: center;
+}
+
+.upload-box span {
     max-width: 95%;
 
     font-size: 12px;
 
-    color: #7a8494;
+    color: #8792a3;
 
     text-align: center;
 
     word-break: break-word;
 }
 
-
 .optional {
-
     font-size: 11px !important;
-
-    color: #9ca3af !important;
+    color: #9ba5b3 !important;
 }
 
 
-/* PDF List */
+/* =====================================================
+   SELECTED PDF LIST
+===================================================== */
 
 .file-list {
-
     width: 100%;
-
-    margin-top: -3px;
-
-    margin-bottom: 14px;
 
     display: none;
 
-    max-height: 95px;
-
+    max-height: 70px;
     overflow-y: auto;
 
-    border-radius: 12px;
+    margin-top: -4px;
+    margin-bottom: 12px;
 
-    background: #f5f7fa;
+    padding: 9px 12px;
 
-    padding: 7px 10px;
+    background: #f2f6fc;
+
+    border-radius: 11px;
 }
 
-
 .file-list.show {
-
     display: block;
 }
 
-
 .file-item {
-
     display: flex;
-
     align-items: center;
 
     gap: 8px;
 
-    padding: 5px 2px;
+    padding: 4px 2px;
 
     font-size: 11px;
-
-    color: #4b5563;
+    color: #596579;
 }
 
-
 .file-item i {
-
-    color: #e53935;
-
+    color: #e04444;
     font-size: 13px;
 }
 
-
 .file-count {
-
+    font-size: 11px;
     font-weight: 700;
 
-    color: #0b76ff;
+    color: #0874ef;
 
     padding-bottom: 4px;
-
-    font-size: 11px;
 }
 
 
-/* Button */
+/* =====================================================
+   BUTTONS
+===================================================== */
 
 button {
-
     width: 100%;
-
-    height: 50px;
-
-    border: none;
-
-    border-radius: 13px;
+    min-height: 46px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     gap: 9px;
 
-    font-size: 15px;
-
-    font-weight: 700;
-
-    color: white;
+    border: none;
+    border-radius: 12px;
 
     background:
-        linear-gradient(
-            135deg,
-            #0b76ff,
-            #0055c7
-        );
+        linear-gradient(135deg, #1680ff, #0055ce);
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
 
     cursor: pointer;
 
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        opacity 0.2s ease;
-
     box-shadow:
-        0 8px 20px rgba(0, 91, 210, 0.20);
+        0 6px 16px rgba(0,100,220,0.17);
+
+    transition: all 0.2s ease;
 }
 
-
 button:hover:not(:disabled) {
-
     transform: translateY(-2px);
 
     box-shadow:
-        0 12px 25px rgba(0, 91, 210, 0.28);
+        0 9px 22px rgba(0,100,220,0.25);
 }
 
-
 button:active:not(:disabled) {
-
     transform: translateY(0);
 }
 
-
 button:disabled {
+    background: #d1d5db;
 
-    background: #c5cad1;
+    color: #ffffff;
 
     box-shadow: none;
 
     cursor: not-allowed;
 
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 
-/* Status */
+/* =====================================================
+   THIRD OPTION SEPARATION
+===================================================== */
+
+#courier-form {
+    margin-top: 19px;
+
+    padding-top: 19px;
+
+    border-top: 1px solid #e8edf4;
+}
+
+#courier-form .upload-box {
+    background: #f8faff;
+}
+
+#courier-form .upload-box:hover {
+    background: #f0f6ff;
+}
+
+
+/* =====================================================
+   PROCESSING STATUS
+===================================================== */
 
 .status {
-
     display: none;
 
     text-align: center;
 
-    margin-top: 12px;
+    margin-top: 9px;
 
-    font-size: 12px;
+    font-size: 11px;
 
-    color: #0b76ff;
+    line-height: 1.5;
+
+    color: #0874ef;
 }
 
-
 .status.show {
-
     display: block;
 }
 
 
-/* Footer */
+/* =====================================================
+   FOOTER
+===================================================== */
 
 .footer {
-
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
-    gap: 6px;
+    gap: 7px;
 
-    margin-top: 18px;
+    margin-top: 19px;
 
-    font-size: 10px;
+    font-size: 11px;
 
-    color: #9ca3af;
+    color: #929baa;
+
+    text-align: center;
 }
-
 
 .footer i {
-
-    font-size: 10px;
-
-    color: #22a06b;
+    color: #16a36a;
+    font-size: 12px;
 }
 
 
-/* Scrollbar */
+/* =====================================================
+   FILE LIST SCROLLBAR
+===================================================== */
 
 .file-list::-webkit-scrollbar {
-
     width: 5px;
 }
 
-
 .file-list::-webkit-scrollbar-thumb {
-
     background: #cbd5e1;
-
     border-radius: 10px;
 }
 
 
-/* Mobile */
+/* =====================================================
+   DESKTOP LAYOUT
+===================================================== */
+
+@media (min-width: 768px) {
+
+    .page {
+        padding: 12px 20px;
+    }
+
+    .card {
+        max-width: 680px;
+        padding: 23px 32px;
+    }
+
+    .header {
+        margin-bottom: 17px;
+    }
+
+    .header-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .upload-box {
+        min-height: 102px;
+        margin-bottom: 11px;
+        padding: 10px;
+    }
+
+    .upload-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+        margin-bottom: 5px;
+    }
+
+    .upload-box h3 {
+        font-size: 15px;
+    }
+
+    .upload-box span {
+        font-size: 11px;
+    }
+
+    button {
+        min-height: 43px;
+        font-size: 13px;
+    }
+
+    #courier-form {
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    .footer {
+        margin-top: 14px;
+    }
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (min-width: 551px) and (max-width: 767px) {
+
+    .card {
+        max-width: 580px;
+        padding: 28px 24px;
+    }
+
+    .upload-box {
+        min-height: 115px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
 
 @media (max-width: 550px) {
 
     .page {
-
-        padding: 15px 10px;
-
-        min-height: 90vh;
+        min-height: 100vh;
+        padding: 15px 11px;
     }
-
 
     .card {
-
-        padding: 23px 18px;
-
-        border-radius: 20px;
+        width: 100%;
+        padding: 23px 17px;
+        border-radius: 21px;
     }
 
+    .header {
+        margin-bottom: 21px;
+    }
+
+    .header-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
 
     .header h1 {
-
-        font-size: 24px;
+        font-size: 25px;
     }
 
+    .header p {
+        font-size: 13px;
+    }
 
     .upload-box {
-
-        min-height: 130px;
+        min-height: 125px;
+        padding: 15px 10px;
+        margin-bottom: 12px;
     }
 
+    .upload-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 19px;
+    }
+
+    .upload-box h3 {
+        font-size: 16px;
+    }
+
+    .upload-box span {
+        font-size: 12px;
+    }
+
+    button {
+        min-height: 49px;
+        font-size: 14px;
+    }
+
+    #courier-form {
+        margin-top: 17px;
+        padding-top: 17px;
+    }
+
+    .footer {
+        margin-top: 17px;
+        font-size: 10px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .card {
+        padding: 20px 13px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .upload-box h3 {
+        font-size: 14px;
+    }
+
+    .upload-box span {
+        font-size: 11px;
+    }
+
+    button {
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================================
+   SHORT DESKTOP SCREENS
+===================================================== */
+
+@media (min-width: 768px) and (max-height: 760px) {
+
+    .page {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .card {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .header {
+        margin-bottom: 10px;
+    }
+
+    .upload-box {
+        min-height: 88px;
+        margin-bottom: 8px;
+    }
+
+    #courier-form {
+        margin-top: 11px;
+        padding-top: 11px;
+    }
+
+    .footer {
+        margin-top: 9px;
+    }
 }
